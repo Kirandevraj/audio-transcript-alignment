@@ -6,10 +6,11 @@ recovering sentence-level timing with **best-of-both forced alignment**: every s
 boundary's audio best matches the reference — then it filters, chunks, and splits. A final stage
 fine-tunes and evaluates Whisper on the result.
 
-The method is domain-agnostic; the concrete run here produced
-[`kirandevraj/supreme-court-hearings-asr`](https://huggingface.co/datasets/kirandevraj/supreme-court-hearings-asr)
-(46.9 h, 30,238 clips) and the fine-tune
-[`kirandevraj/whisper-medium-supreme-court-hybrid`](https://huggingface.co/kirandevraj/whisper-medium-supreme-court-hybrid).
+The method is domain-agnostic; the concrete run here produced:
+
+- **Dataset:** [`kirandevraj/supreme-court-hearings-asr`](https://huggingface.co/datasets/kirandevraj/supreme-court-hearings-asr) — 46.9 h, 30,187 clips
+- **Fine-tuned model:** [`kirandevraj/whisper-medium-supreme-court-hybrid`](https://huggingface.co/kirandevraj/whisper-medium-supreme-court-hybrid)
+- **Report / write-up:** [kirandevraj.github.io/audio-transcript-alignment](https://kirandevraj.github.io/audio-transcript-alignment/)
 
 ## Quick start
 Edit the two input paths in [`config.py`](config.py), then build the dataset and train:
@@ -67,7 +68,7 @@ Full fine-tune of `whisper-medium` on the train split, evaluated zero-shot vs fi
 *(WER / CER; Whisper `BasicTextNormalizer` + `jiwer`.)* See `06_training/logs/eval_results.json`
 and `06_training/analysis/test_error_analysis.csv`.
 
-## The "starts partway through the PDF" case
+### The "starts partway through the PDF" case
 Some recordings open with un-spoken preamble (e.g. `[NO LIVE FEED]`, recording started late). List
 them in `config.START_PHRASE` (`id -> phrase`); **both** aligners then drop everything before that
 phrase, so their unit indices stay matched. Example already set:
