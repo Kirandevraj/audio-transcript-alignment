@@ -60,10 +60,10 @@ notebooks/            generate_error_analysis.ipynb
 ## Training results (stage 06)
 Full fine-tune of `whisper-medium` on the train split, evaluated zero-shot vs fine-tuned:
 
-| Eval set | zero-shot | fine-tuned |
-|----------|:---------:|:----------:|
-| Held-out test (3,799) | 12.6 / 7.2 | **9.2 / 5.2** |
-| Human-verified gold (109) | 25.0 / 18.1 | **14.6 / 10.3** |
+| Model | Held-out test (3,799) | Human-verified gold (109) |
+|-------|:---------------------:|:-------------------------:|
+| zero-shot | 12.6 / 7.2 | 25.0 / 18.1 |
+| **fine-tuned** | **9.2 / 5.2** | **14.6 / 10.3** |
 
 *(WER / CER; Whisper `BasicTextNormalizer` + `jiwer`.)* See `06_training/logs/eval_results.json`
 and `06_training/analysis/test_error_analysis.csv`.

@@ -1,0 +1,25 @@
+# Audio-transcript forced-alignment pipeline + Whisper fine-tuning
+#
+# NOTE:
+#  - Install torch / torchaudio matching your CUDA driver first: https://pytorch.org
+#    (this project was run on torch 2.8.0+cu128).
+#  - `pdftotext` needs the system package poppler-utils  (e.g. `apt install poppler-utils`).
+
+torch>=2.1
+torchaudio>=2.1
+transformers>=4.40
+peft>=0.10
+datasets>=2.18
+huggingface_hub>=0.23
+stable-ts>=2.17
+openai-whisper
+faster-whisper>=1.0
+jiwer>=3.0
+soundfile>=0.12
+pysbd>=0.3
+numpy
+pandas
+
+# notebook (optional — for notebooks/generate_error_analysis.ipynb)
+jupyter
+nbformat
