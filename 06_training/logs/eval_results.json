@@ -1,0 +1,32 @@
+{
+  "zeroshot": {
+    "test": {
+      "model": "openai/whisper-medium",
+      "n": 3799,
+      "wer": 12.6,
+      "cer": 7.2,
+      "note": "after post-chunk CER filter (was 13.0/7.6 on 3850)"
+    },
+    "gold": {
+      "model": "openai/whisper-medium",
+      "n": 109,
+      "wer": 25.04,
+      "cer": 18.08
+    }
+  },
+  "finetuned": {
+    "test": {
+      "model": "whisper-medium-hybrid-full",
+      "n": 3799,
+      "wer": 9.2,
+      "cer": 5.2,
+      "note": "after post-chunk CER filter (was 9.6/5.5 on 3850)"
+    },
+    "gold": {
+      "model": "hybrid_finetune/outputs/whisper-medium-hybrid-full",
+      "n": 109,
+      "wer": 14.59,
+      "cer": 10.29
+    }
+  }
+}

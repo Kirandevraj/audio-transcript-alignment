@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Large / regenerable — not committed (recreate via run_all.sh / 06_training/run_train.sh)
+outputs/                    # pipeline alignment intermediates AND fine-tuned model checkpoints
+06_training/hf_cache/       # downloaded HuggingFace dataset cache (~5 GB)
+
+# runtime scratch
+*.pid
+06_training/logs/mem_poll.txt
+
+# notebook scratch / demo outputs (regenerable)
+notebooks/test_error_analysis_demo.csv
+notebooks/exec.log
+
+# notebook run logs
+notebooks/*.log
+.virtual_documents/

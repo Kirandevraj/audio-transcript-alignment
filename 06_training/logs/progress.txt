@@ -1,0 +1,13 @@
+=== whisper-medium hybrid fine-tune ===
+step 3000/3000  (100%)   elapsed 58.9m  eta 0.0m
+latest: loss 0.232  lr 3.39e-09
+
+baseline WER/CER : 12.8 / 7.4  (zero-shot whisper-medium, held-out test)
+validation (lower is better):
+  step  500:  WER 10.84%   CER  6.76%
+  step 1000:  WER 10.20%   CER  6.26%
+  step 1500:  WER  9.99%   CER  6.08%
+  step 2000:  WER  9.96%   CER  6.29%
+  step 2500:  WER  9.53%   CER  5.99%
+  step 3000:  WER  9.57%   CER  6.06%
+  step 3000:  WER  9.53%   CER  5.99%
