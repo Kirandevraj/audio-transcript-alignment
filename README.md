@@ -1,14 +1,14 @@
-# Audio–transcript forced-alignment pipeline
+# Audio-transcript forced-alignment pipeline
 
 Turns long recordings + their (untimed) transcripts into a **training-ready ASR dataset** by
 recovering sentence-level timing with **best-of-both forced alignment**: every sentence is aligned
 **twice** (MMS/CTC and Whisper), and an independent judge (whisper-medium) keeps whichever
-boundary's audio best matches the reference — then it filters, chunks, and splits. A final stage
+boundary's audio best matches the reference - then it filters, chunks, and splits. A final stage
 fine-tunes and evaluates Whisper on the result.
 
 The method is domain-agnostic; the concrete run here produced:
 
-- **Dataset:** [`kirandevraj/supreme-court-hearings-asr`](https://huggingface.co/datasets/kirandevraj/supreme-court-hearings-asr) — 46.9 h, 30,187 clips
+- **Dataset:** [`kirandevraj/supreme-court-hearings-asr`](https://huggingface.co/datasets/kirandevraj/supreme-court-hearings-asr) - 46.9 h, 30,187 clips
 - **Fine-tuned model:** [`kirandevraj/whisper-medium-supreme-court-hybrid`](https://huggingface.co/kirandevraj/whisper-medium-supreme-court-hybrid)
 - **Report / write-up:** [kirandevraj.github.io/audio-transcript-alignment](https://kirandevraj.github.io/audio-transcript-alignment/)
 
@@ -78,7 +78,7 @@ START_PHRASE = {"90121999_2024-03-14": "carry away minerals other than the said 
 
 ## Knobs (`config.py`)
 - `WHISPER_ALIGN_MODEL` (`large-v3`), `JUDGE_MODEL` (`openai/whisper-medium`)
-- `PAD` (0.15 s end-padding), `CER_THRESHOLD` (50 — drop both-failed above this)
+- `PAD` (0.15 s end-padding), `CER_THRESHOLD` (50 - drop both-failed above this)
 
 ## Requirements
 `torch` (cu-matched to your driver), `torchaudio`, `transformers`, `peft`, `datasets`,
